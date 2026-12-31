@@ -1,37 +1,34 @@
 <!DOCTYPE html>
 <html>
 <body style="background:#1e1f22;color:white;font-family:sans-serif;text-align:center;padding-top:40px;">
-  <h2 id="status">Authorizing...</h2>
+  <h2 id="msg">Loading Activity...</h2>
   <script type="module">
     const { DiscordSDK } = await import("https://" + "esm.sh/@discord/embedded-app-sdk");
     const discordSdk = new DiscordSDK("1588181966065500213");
     await discordSdk.ready();
-
-    await discordSdk.commands.authorize({
-      client_id: "1588181966065500213",
-      response_type: "code",
-      state: "",
-      prompt: "none",
-      scope: ["rpc.activities.write"]
-    });
-
-    await discordSdk.commands.setActivity({
-      activity: {
-        type: 2,
-        details: `Rest peacefully and heal, Shall our sorrows fade and may we shine brighter.`,
-        state: `" I 𝘨𝘶𝘦𝘴𝘴 no one ever taught 𝐲𝐨𝐮 how to be a 𝒓𝒆𝒂𝒍 man. Would 𝘺𝘰𝘶 𝒉𝒐𝒍𝒅 it ᵈᵒʷⁿ and 𝒕𝒂𝒌𝒆 it if I gave 𝘺𝘰𝘶 a chance?\n Need the 𝑹𝒆𝒂𝒔𝒔𝒖𝒓𝒂𝒏𝒄𝒆 sweetheart, not a 𝘴𝘪𝘭𝘭𝘺 romance "`,
-        assets: {
-          large_image: `image14-ezgif_com-webp-to-png-converter`,
-          large_text: `Nobody 𝙪𝙨𝙪𝙖𝙡𝙡𝙮 likes Reality because It 𝑹𝒆𝒇𝒖𝒔𝒆𝒔 to be ₜₐₘₑ! ᜊ( ' ⩊ '𖦹)ᜊ`
-        },
-        timestamps: {
-          start: Date.now(),
-          end: Date.now() + 237000
+    try {
+      await discordSdk.commands.setActivity({
+        activity: {
+          type: 2,
+          details: `Resting peacefully and gently healing.`,
+          state: `" Need the 𝑹𝒆𝒂𝒔𝒔𝒖𝒓𝒂𝒏𝒄𝒆 sweetheart, not a 𝘴𝘪𝘭𝘭𝘺 romance. "`,
+          assets: {
+            large_image: `image14-ezgif_com-webp-to-png-converter`,
+            large_text: `Nobody 𝙪𝙨𝙪𝙖𝙡𝙡𝙮 likes Reality because It 𝑹𝒆𝒇𝒖𝒔𝒆𝒔 to be ₜₐₘₑ! ᜊ( ' ⩊ '𖦹)ᜊ`,
+            small_image: `image14-ezgif_com-webp-to-png-converter`,
+            small_text: `Hi its me! Let's all talk someday... ♡ ( ˊ͈ ꒳ ˋ͈)`
+          },
+          timestamps: {
+            start: Date.now(),
+            end: Date.now() + 237000
+          }
         }
-      }
-    });
-
-    document.getElementById("status").innerText = "Listening Activity Active!";
+      });
+      document.getElementById("msg").innerText = "Listening Activity Active!";
+    } catch (e) {
+      document.getElementById("msg").innerText = "Error: " + e.message;
+    }
   </script>
 </body>
 </html>
+
